@@ -1,0 +1,53 @@
+.auth-box {
+  max-width: 520px;
+}
+.headerbg{
+  background-image: url('./assets/imges/headerimg.jpeg');
+  background-position: center center;
+  background-size: cover;
+  
+}
+
+
+.ps-sidebar-container {
+  background: #1f263e !important;
+   color: #ffff; 
+   border-top-right-radius: 40px;
+}
+.ps-menu-button:hover {
+  background: none !important;
+  color: #fff !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+.ps-menu-button {
+  transition: all 0.25s ease !important;
+  border-radius: 8px;
+}
+.ps-menu-button:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  transform: translateX(5px);
+  color: #fff !important;
+}
+.ps-menu-button.ps-active {
+  background-color: #2a3550 !important;
+  border-left: 4px solid #4caf50;
+  color: #fff !important;
+}
+
+/* .sideimg{
+  width: 30%;
+  
+} */
+
+.sideimg {
+  width: 100px;
+  height: 100px;
+  /* object-fit: cover; */
+  /* border-radius: 50%; */
+  /* display: block; */
+  /* margin: 10px auto; */
+  /* border: 3px solid #4caf50; */
+  /* box-shadow: 0 0 10px rgba(0, 0, 0, 0.3); */
+  /* transition: 0.3s; */
+}

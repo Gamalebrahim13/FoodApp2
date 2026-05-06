@@ -8,12 +8,15 @@ export default function AuthLayoout() {
 
       <div className="row vh-100 justify-content-center align-items-center">
 
-        <div className="col-lg-4 col-md-6 bg-white rounded rounded-2 px-5 py-3">
-          <div className="logo-container text-center">
-            <img className='w-75' src={AuthLogo} alt="logo" />
-          </div>
-          <Outlet />
-        </div>
+       <div className="col-12 d-flex justify-content-center">
+  <div className="bg-white rounded px-5 py-3 auth-box w-100">
+    <div className="text-center">
+      <img className="w-50" src={AuthLogo} alt="logo" />
+    </div>
+
+    <Outlet />
+  </div>
+</div>
       </div>
     
 

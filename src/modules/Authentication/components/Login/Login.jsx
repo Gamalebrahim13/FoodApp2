@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate, Link } from "react-router-dom";
-
-export default function LoginForm() {
+import axiosClient from "../../../../api/axiosClient"
+import { login} from "../../../../api/module/auth";
+export default function LoginForm({saveLoginData}) {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [apiError, setApiError] = useState("");
@@ -14,39 +15,28 @@ export default function LoginForm() {
     handleSubmit,
   } = useForm({ mode: "onChange" }); // 👈 مهم
 
-  const onSubmit = async (data) => {
-    setLoading(true);
-    setApiError("");
+ const onSubmit = async (data) => {
+  setLoading(true);
+  setApiError("");
 
-    try {
-      const res = await fetch(
-        "https://upskilling-egypt.com:3006/api/v1/Users/Login",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(data),
-        }
-      );
+  try {
+    const result = await login(data);
 
-      const result = await res.json();
-
-      if (!res.ok) {
-        throw new Error(result.message || "Login failed");
-      }
-
-      localStorage.setItem("token", result.token);
-
-      navigate("/dashboard");
-
-    } catch (err) {
-      setApiError(err.message);
-    } finally {
-      setLoading(false);
+    if (!result || !result.token) {
+      throw new Error(result?.message || "Login failed");
     }
-  };
 
+    localStorage.setItem("token", result.token);
+    saveLoginData();
+
+    navigate("/dashboard");
+
+  } catch (err) {
+    setApiError(err.message);
+  } finally {
+    setLoading(false);
+  }
+};
   return (
     <div className="container d-flex justify-content-center align-items-center">
       <div

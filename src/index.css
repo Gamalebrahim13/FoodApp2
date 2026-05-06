@@ -7,3 +7,157 @@
 .bg-overlay{
   background: linear-gradient(45deg,rgba(47,140,96,0.8),rgba(0,0,0,0.8));
 }
+.dropdown-menu {
+  min-width: 160px;
+  border-radius: 12px;
+}
+
+.dropdown-item {
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.dropdown-item:hover {
+  background-color: #f5f5f5;
+}
+
+.custom-modal .modal-content {
+  width: 633px;
+  height: 383px;
+  margin: auto;
+  border-radius: 12px; /* optional حسب الفيجما */
+}
+
+.modal-header .btn-close {
+  filter: invert(17%) sepia(98%) saturate(7481%) hue-rotate(1deg) brightness(97%) contrast(119%);
+}
+.minrecipe{
+  background-color: #F0FFEF;
+
+}
+.coclorp{
+  color: #1F263E;
+}
+.spancolor{
+  color: #009247;
+}
+/* .buttonbg{
+  color: #009247 !important;
+} */
+
+.dropdown-toggle::after {
+  display: none !important;
+}
+
+
+.menu-btn {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  z-index: 999;
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: 50%;
+  background: #f5f5f5;
+  border: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.menu-btn:hover {
+  background: #e0e0e0;
+}
+
+
+
+
+.bgnotfound {
+  background-image: url('./assets/imges/images/not-found-bg.png');
+  background-size: 85%; /* بدل contain */
+  background-position: right center;
+  background-repeat: no-repeat;
+}
+
+/* 👈 يخلي المحتوى ياخد التلت الشمال */
+.notfound-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  margin-bottom: 80px;
+  padding-left: 20px;
+}
+
+/* 🔥 العنوان الكبير */
+.oops {
+  font-size: 64px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+/* 🔥 Page not found */
+.notfound-title {
+  font-size: 32px;
+  font-weight: 500;
+  color :#009247
+}
+
+.notfound-title span {
+  color: #009247; /* أخضر */
+  /* text-decoration: underline; */
+}
+
+/* النص */
+.notfound-desc {
+  color: #6b7280;
+  margin-top: 10px;
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+/* الزرار */
+.notfound-btn {
+  margin-top: 20px;
+  width: fit-content;
+
+  background-color: #198754;
+  color: white;
+
+  border: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+
+  font-size: 16px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.notfound-btn:hover {
+  background-color: #157347;
+}
+
+.form-control.is-invalid {
+  background-image: none !important;
+} 
+
+.custom-btn {
+  background-color: #009247 !important;
+  border-color: #009247 !important;
+  color: #fff;
+}
+
+.custom-btn:hover {
+  background-color: #007a3a !important;
+  border-color: #007a3a !important;
+}
