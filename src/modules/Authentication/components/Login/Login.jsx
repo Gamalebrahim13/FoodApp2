@@ -3,12 +3,14 @@ import { useForm } from "react-hook-form";
 import { useNavigate, Link } from "react-router-dom";
 import axiosClient from "../../../../api/axiosClient"
 import { login} from "../../../../api/module/auth";
-export default function LoginForm({saveLoginData}) {
+import { useContext } from "react";
+import { AuthContext } from "../../../../context/Authcontext";
+export default function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [apiError, setApiError] = useState("");
   const navigate = useNavigate();
-
+  const { saveLoginData } = useContext(AuthContext);
   const {
     register,
     formState: { errors, isValid },
@@ -27,7 +29,7 @@ export default function LoginForm({saveLoginData}) {
     }
 
     localStorage.setItem("token", result.token);
-    saveLoginData();
+    saveLoginData(result);
 
     navigate("/dashboard");
 

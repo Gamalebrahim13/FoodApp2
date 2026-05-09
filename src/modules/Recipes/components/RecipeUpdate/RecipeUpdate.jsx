@@ -53,7 +53,11 @@ export default function RecipeUpdate() {
           : [],
       });
 
-      setPreview(recipe.imagePath); // 👈 صورة جاية من السيرفر
+      if (recipe.imagePath) {
+  setPreview(
+    `https://upskilling-egypt.com:3006/${recipe.imagePath}`
+  );
+} // 👈 صورة جاية من السيرفر
     } catch (error) {
       console.log(error);
       toast.error("Error loading recipe data");

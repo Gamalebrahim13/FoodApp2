@@ -41,25 +41,34 @@ export default function Register() {
       navigate("/VerifyAccount");
     }, 1500);
 
-  } catch (error) {
-    console.log(error.response?.data); // مهم للتست
+  }
+  catch (error) {
+  console.log(error.response?.data);
 
-    let errorMessage = "Something went wrong";
+  let errorMessage = "Something went wrong";
 
-    // ✅ الحالة 1: message مباشرة
-    if (error?.response?.data?.message) {
-      errorMessage = error.response.data.message;
-    }
+  // لو فيه message مباشرة
+  if (error?.response?.data?.message) {
+    errorMessage = error.response.data.message;
+  }
 
-    // ✅ الحالة 2: errors object (validation)
-    else if (error?.response?.data?.errors) {
-      const firstError = Object.values(error.response.data.errors)[0][0];
-      errorMessage = firstError;
-    }
+  // لو فيه validation errors من الباك
+  if (
+    error?.response?.data?.additionalInfo?.errors
+  ) {
+    const errorsObject =
+      error.response.data.additionalInfo.errors;
 
-    toast.error(errorMessage);
+    // هنجمع كل الرسائل
+    errorMessage = Object.values(errorsObject)
+      .flat()
+      .join(" | ");
+  }
 
-  } finally {
+  toast.error(errorMessage);
+}
+
+   finally {
     setLoading(false);
   }
 };
@@ -86,11 +95,11 @@ export default function Register() {
                 placeholder="UserName"
                 {...register("userName", {
                   required: "UserName is required",
-                  pattern: {
-                    value: /^[A-Za-z][A-Za-z0-9]{2,}$/,
-                    message:
-                      "Must start with letter, no _, min 3 chars",
-                  },
+                          pattern: {
+            value: /^[A-Za-z]+[0-9]+$/,
+            message:
+              "Username must contain letters and end with numbers",
+          },
                 })}
               />
               <div className="invalid-feedback">
@@ -161,10 +170,12 @@ export default function Register() {
                 placeholder="Password"
                 {...register("password", {
                   required: "Password is required",
-                  minLength: {
-                    value: 6,
-                    message: "Min 6 characters",
-                  },
+                 pattern: {
+                          value:
+                            /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{6,}$/,
+                          message:
+                            "Password must contain uppercase, lowercase, number and special character",
+                        },
                 })}
               />
               <div className="invalid-feedback">

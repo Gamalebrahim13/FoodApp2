@@ -2,12 +2,15 @@ import React from 'react'
 import Header from '../../../Shared/components/Header/Header'
 import imgUrl from '../../../../assets/imges//Girl.png'
 import { useNavigate } from 'react-router-dom';
+import { useContext } from "react";
+import { AuthContext } from "../../../../context/Authcontext";
 export default function Dashboard({LoginDtata}) {
   const navigate = useNavigate();
+  const { loginData } = useContext(AuthContext);
   return (
     <>
     <Header
-      title={`welcome ${LoginDtata?.userName || "User"}`}
+      title={`welcome ${loginData?.userName || "User"}`}
     description={'This is a welcoming screen for the entry of the application , you can now see the options'}
     imgUrl={imgUrl}/>
 

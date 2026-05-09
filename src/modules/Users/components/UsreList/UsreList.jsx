@@ -7,14 +7,23 @@ import NoData from "../../../Shared/components/NoData/NoData";
 import DeleteConfirmation from "../../../Shared/components/DeleteConfirmation/DeleteConfirmation";
 import { toast } from "react-toastify";
 
-export default function UsreList() {
-  const [users, setusers] = useState([]);
+export default function UserList() {
+  const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(false);
 
   const [showModal, setShowModal] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
   const [selectedName, setSelectedName] = useState(null);
   const [deleting, setDeleting] = useState(false);
+
+  // SEARCH
+  const [searchInput, setSearchInput] = useState("");
+
+  // PAGINATION
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+
+  const usersPerPage = 5;
 
   const handleShowDelete = (user) => {
     setSelectedId(user.id);
@@ -30,11 +39,24 @@ export default function UsreList() {
 
   const fetchUsers = async () => {
     setLoading(true);
+
     try {
-      const res = await getUsers();
-      setusers(res.data);
+      const res = await getUsers(
+        usersPerPage,
+        currentPage,
+        searchInput
+      );
+
+      console.log(res);
+
+      // HANDLE API RESPONSE
+      setUsers(res.data || []);
+
+      setTotalPages(res.totalNumberOfPages || 1);
     } catch (error) {
       console.log("Error:", error);
+
+      toast.error("Failed to fetch users");
     } finally {
       setLoading(false);
     }
@@ -43,14 +65,22 @@ export default function UsreList() {
   const handleDelete = async () => {
     try {
       setDeleting(true);
+
       await deleteUser(selectedId);
 
-      setusers((prev) => prev.filter((user) => user.id !== selectedId));
+      toast.success(
+        `${selectedName} deleted successfully`
+      );
 
-      toast.success(`${selectedName} deleted successfully`);
+      fetchUsers();
+
       handleClose();
     } catch (error) {
-      toast.error("Error deleting user");
+      toast.error(
+        error.response?.data?.message ||
+          "Error deleting user"
+      );
+
       console.log(error);
     } finally {
       setDeleting(false);
@@ -59,102 +89,210 @@ export default function UsreList() {
 
   useEffect(() => {
     fetchUsers();
-  }, []);
+  }, [currentPage, searchInput]);
 
   return (
     <>
       <Header
         title={"Users List"}
         description={
-          "You can now manage users, edit their data, or delete them بسهولة"
+          "You can now manage users, edit their data, or delete them"
         }
         imgUrl={userImg}
       />
 
       <div className="container-fluid px-2 px-md-4">
+        {/* PAGE HEADER */}
         <div className="mb-3">
           <h5 className="fw-bold">Users Table</h5>
-          <p className="text-muted mb-0">You can check all details</p>
+
+          <p className="text-muted mb-0">
+            You can check all details
+          </p>
         </div>
 
+        {/* SEARCH */}
+        <div className="row mb-3">
+          <div className="col-md-4">
+            <input
+              type="text"
+              className="form-control"
+              placeholder="Search by username..."
+              value={searchInput}
+              onChange={(e) => {
+                setSearchInput(e.target.value);
+                setCurrentPage(1);
+              }}
+            />
+          </div>
+        </div>
+
+        {/* LOADING */}
         {loading ? (
-          <p className="text-center">Loading...</p>
+          <div className="text-center py-5">
+            <div className="spinner-border text-success"></div>
+          </div>
         ) : users.length === 0 ? (
           <NoData />
         ) : (
-          <div className="table-responsive">
-            <table className="table table-bordered text-center align-middle">
-              <thead className="table-light">
-                <tr>
-                  <th className="text-nowrap">Name</th>
-                  <th className="text-nowrap">Email</th>
-                  <th className="text-nowrap d-none d-md-table-cell">
-                    Country
-                  </th>
-                  <th className="text-nowrap d-none d-md-table-cell">
-                    Phone
-                  </th>
-                  <th className="text-nowrap">Actions</th>
-                </tr>
-              </thead>
+          <>
+            {/* TABLE */}
+            <div className="table-responsive">
+              <table className="table table-bordered table-hover text-center align-middle">
+                <thead className="table-light">
+                  <tr>
+                    <th>Name</th>
 
-              <tbody>
-                {users.map((user) => (
-                  <tr key={user.id}>
-                    <td className="text-truncate" style={{ maxWidth: "120px" }}>
-                      {user.userName}
-                    </td>
+                    <th>Email</th>
 
-                    <td className="text-truncate" style={{ maxWidth: "150px" }}>
-                      {user.email}
-                    </td>
+                    <th className="d-none d-md-table-cell">
+                      Country
+                    </th>
 
-                    <td className="d-none d-md-table-cell">
-                      {user.country || "—"}
-                    </td>
+                    <th className="d-none d-md-table-cell">
+                      Phone
+                    </th>
 
-                    <td className="d-none d-md-table-cell">
-                      {user.phoneNumber || "—"}
-                    </td>
-
-                    <td>
-                      <Dropdown align="end">
-                        <Dropdown.Toggle
-                          variant="light"
-                          className="border-0 shadow-none"
-                        >
-                          <i className="fa fa-ellipsis-v"></i>
-                        </Dropdown.Toggle>
-
-                        <Dropdown.Menu>
-                          <Dropdown.Item>
-                            <i className="fa fa-eye me-2"></i> View
-                          </Dropdown.Item>
-
-                          <Dropdown.Item>
-                            <i className="fa fa-edit me-2"></i> Edit
-                          </Dropdown.Item>
-
-                          <Dropdown.Item
-                            className="text-danger"
-                            onClick={() => handleShowDelete(user)}
-                          >
-                            <i className="fa fa-trash me-2"></i> Delete
-                          </Dropdown.Item>
-                        </Dropdown.Menu>
-                      </Dropdown>
-                    </td>
+                    <th>Actions</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+
+                <tbody>
+                  {users.map((user) => (
+                    <tr key={user.id}>
+                      <td>{user.userName}</td>
+
+                      <td>{user.email}</td>
+
+                      <td className="d-none d-md-table-cell">
+                        {user.country || "—"}
+                      </td>
+
+                      <td className="d-none d-md-table-cell">
+                        {user.phoneNumber || "—"}
+                      </td>
+
+                      <td>
+                        <Dropdown align="end">
+                          <Dropdown.Toggle
+                            variant="light"
+                            className="border-0 shadow-none"
+                          >
+                            <i className="fa fa-ellipsis-v"></i>
+                          </Dropdown.Toggle>
+
+                          <Dropdown.Menu>
+                            <Dropdown.Item>
+                              <i className="fa fa-eye me-2"></i>
+                              View
+                            </Dropdown.Item>
+
+                            <Dropdown.Item>
+                              <i className="fa fa-edit me-2"></i>
+                              Edit
+                            </Dropdown.Item>
+
+                            <Dropdown.Item
+                              className="text-danger"
+                              onClick={() =>
+                                handleShowDelete(user)
+                              }
+                            >
+                              <i className="fa fa-trash me-2"></i>
+                              Delete
+                            </Dropdown.Item>
+                          </Dropdown.Menu>
+                        </Dropdown>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+          {/* PAGINATION */}
+<div className="d-flex justify-content-end align-items-center mt-4">
+  <nav>
+    <ul className="pagination mb-0">
+
+      {/* PREVIOUS */}
+      <li
+        className={`page-item ${
+          currentPage === 1 ? "disabled" : ""
+        }`}
+      >
+        <button
+          className="page-link"
+          onClick={() =>
+            setCurrentPage((prev) => prev - 1)
+          }
+        >
+          Previous
+        </button>
+      </li>
+
+      {/* PAGE NUMBERS */}
+      {[...Array(totalPages)]
+        .slice(
+          Math.max(currentPage - 2, 0),
+          Math.min(currentPage + 1, totalPages)
+        )
+        .map((_, index) => {
+          const pageNumber =
+            Math.max(currentPage - 1, 1) + index;
+
+          return (
+            <li
+              key={pageNumber}
+              className={`page-item ${
+                currentPage === pageNumber
+                  ? "active"
+                  : ""
+              }`}
+            >
+              <button
+                className="page-link"
+                onClick={() =>
+                  setCurrentPage(pageNumber)
+                }
+              >
+                {pageNumber}
+              </button>
+            </li>
+          );
+        })}
+
+      {/* NEXT */}
+      <li
+        className={`page-item ${
+          currentPage === totalPages
+            ? "disabled"
+            : ""
+        }`}
+      >
+        <button
+          className="page-link"
+          onClick={() =>
+            setCurrentPage((prev) => prev + 1)
+          }
+        >
+          Next
+        </button>
+      </li>
+    </ul>
+  </nav>
+</div>
+          </>
         )}
       </div>
 
       {/* DELETE MODAL */}
-      <Modal show={showModal} onHide={handleClose} centered>
-        <Modal.Header closeButton></Modal.Header>
+      <Modal
+        show={showModal}
+        onHide={!deleting ? handleClose : undefined}
+        centered
+      >
+        <Modal.Header closeButton />
 
         <Modal.Body className="text-center">
           <DeleteConfirmation
@@ -169,6 +307,7 @@ export default function UsreList() {
               disabled={deleting}
             >
               <i className="fa fa-trash me-2"></i>
+
               {deleting ? "Deleting..." : "Delete"}
             </Button>
           </div>
